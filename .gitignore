@@ -1,0 +1,32 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+count.txt
+.env
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+todos.json
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+
+**/node_modules
+**/storybook-static
+
+# Playwright MCP logs and screenshots
+.playwright-mcp/
+
+# Debug logs
+debug-storybook.log
+
+# Test reports
+reports/
+
+# Storybook check screenshots
+storybook-check-*.png
