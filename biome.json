@@ -19,8 +19,9 @@
             "!**/node_modules",
             "!**/public",
             "!**/styled-system",
-            "!**/src/components/ui",
+            "!**/app/src/components/ui/**",
             "!**/env.d.ts",
+            "!**/worker-configuration.d.ts",
             "!**/storybook-static",
             "!**/.source"
         ],
@@ -35,8 +36,9 @@
             "!**/node_modules",
             "!**/public",
             "!**/styled-system",
-            "!**/src/components/ui",
+            "!**/app/src/components/ui/**",
             "!**/env.d.ts",
+            "!**/worker-configuration.d.ts",
             "!**/storybook-static",
             "!**/routeTree.gen.ts",
             "!**/.source"
@@ -49,6 +51,11 @@
             "suspicious": {
                 "noConsole": { "level": "error", "options": { "allow": ["log"] } }
             }
+        }
+    },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
         }
     },
     "javascript": {

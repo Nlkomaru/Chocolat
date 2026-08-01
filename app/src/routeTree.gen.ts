@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChocolateBonbonDeChocolatRouteImport } from './routes/chocolate/bonbon-de-chocolat'
-import { Route as DemoStartServerFuncsRouteImport } from './routes/demo/start.server-funcs'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,44 +23,31 @@ const ChocolateBonbonDeChocolatRoute =
     path: '/chocolate/bonbon-de-chocolat',
     getParentRoute: () => rootRouteImport,
   } as any)
-const DemoStartServerFuncsRoute = DemoStartServerFuncsRouteImport.update({
-  id: '/demo/start/server-funcs',
-  path: '/demo/start/server-funcs',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/chocolate/bonbon-de-chocolat': typeof ChocolateBonbonDeChocolatRoute
-  '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/chocolate/bonbon-de-chocolat': typeof ChocolateBonbonDeChocolatRoute
-  '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/chocolate/bonbon-de-chocolat': typeof ChocolateBonbonDeChocolatRoute
-  '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/chocolate/bonbon-de-chocolat' | '/demo/start/server-funcs'
+  fullPaths: '/' | '/chocolate/bonbon-de-chocolat'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/chocolate/bonbon-de-chocolat' | '/demo/start/server-funcs'
-  id:
-    | '__root__'
-    | '/'
-    | '/chocolate/bonbon-de-chocolat'
-    | '/demo/start/server-funcs'
+  to: '/' | '/chocolate/bonbon-de-chocolat'
+  id: '__root__' | '/' | '/chocolate/bonbon-de-chocolat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ChocolateBonbonDeChocolatRoute: typeof ChocolateBonbonDeChocolatRoute
-  DemoStartServerFuncsRoute: typeof DemoStartServerFuncsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -80,20 +66,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChocolateBonbonDeChocolatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/start/server-funcs': {
-      id: '/demo/start/server-funcs'
-      path: '/demo/start/server-funcs'
-      fullPath: '/demo/start/server-funcs'
-      preLoaderRoute: typeof DemoStartServerFuncsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChocolateBonbonDeChocolatRoute: ChocolateBonbonDeChocolatRoute,
-  DemoStartServerFuncsRoute: DemoStartServerFuncsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

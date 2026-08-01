@@ -1,0 +1,98 @@
+/* ===== Radix Red Scale Tokens ===== */
+:root,
+.light,
+.light-theme {
+    /* Light scale values (1-12). */
+    --red-1: #fffcfc;
+    --red-2: #fef8f7;
+    --red-3: #fbeceb;
+    --red-4: #ffe0dd;
+    --red-5: #fed5d1;
+    --red-6: #fac9c4;
+    --red-7: #f4bab4;
+    --red-8: #e9a19b;
+    --red-9: #3c0608;
+    --red-10: #561f1e;
+    --red-11: #93524e;
+    --red-12: #471111;
+
+    /* Alpha scale values (a1-a12). */
+    --red-a1: #ff000003;
+    --red-a2: #e0200008;
+    --red-a3: #cc0d0014;
+    --red-a4: #ff170022;
+    --red-a5: #fa17002e;
+    --red-a6: #ea16013b;
+    --red-a7: #da15014b;
+    --red-a8: #c7100064;
+    --red-a9: #370002f9;
+    --red-a10: #400100e1;
+    --red-a11: #640600b1;
+    --red-a12: #3a0000ee;
+
+    /* Contrast helpers. */
+    --red-contrast: #fff;
+    --red-surface: #fef6f5cc;
+    --red-indicator: #3c0608;
+    --red-track: #3c0608;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+    @media (color-gamut: p3) {
+        :root,
+        .light,
+        .light-theme {
+            /* P3 light scale values (1-12). */
+            --red-1: oklch(99.4% 0.0032 24.51);
+            --red-2: oklch(98.2% 0.0066 24.51);
+            --red-3: oklch(95.6% 0.0164 24.51);
+            --red-4: oklch(93.1% 0.0356 24.51);
+            --red-5: oklch(90.6% 0.047 24.51);
+            --red-6: oklch(87.7% 0.0565 24.51);
+            --red-7: oklch(83.9% 0.0683 24.51);
+            --red-8: oklch(77.8% 0.0871 24.51);
+            --red-9: oklch(23.3% 0.0826 24.51);
+            --red-10: oklch(32.3% 0.0826 24.51);
+            --red-11: oklch(51.5% 0.0871 24.51);
+            --red-12: oklch(27.1% 0.0826 24.51);
+
+            /* P3 alpha scale values (a1-a12). */
+            --red-a1: color(display-p3 0.6745 0.0235 0.0235 / 0.012);
+            --red-a2: color(display-p3 0.7569 0.1451 0.0196 / 0.032);
+            --red-a3: color(display-p3 0.6549 0.1098 0.0078 / 0.079);
+            --red-a4: color(display-p3 0.851 0.098 0.0078 / 0.13);
+            --red-a5: color(display-p3 0.8235 0.1176 0.0039 / 0.177);
+            --red-a6: color(display-p3 0.7765 0.1059 0.0039 / 0.228);
+            --red-a7: color(display-p3 0.7294 0.0863 0.0039 / 0.287);
+            --red-a8: color(display-p3 0.6667 0.0745 0.0039 / 0.385);
+            --red-a9: color(display-p3 0.1804 0.0039 0 / 0.961);
+            --red-a10: color(display-p3 0.2118 0.0078 0 / 0.875);
+            --red-a11: color(display-p3 0.3333 0.0314 0 / 0.687);
+            --red-a12: color(display-p3 0.1961 0.0078 0 / 0.926);
+
+            /* P3 contrast helpers. */
+            --red-contrast: #fff;
+            --red-surface: color(display-p3 0.9843 0.9647 0.9608 / 0.8);
+            --red-indicator: oklch(23.3% 0.0826 24.51);
+            --red-track: oklch(23.3% 0.0826 24.51);
+        }
+    }
+}
+
+/* ===== Dark Scale ===== */
+.dark,
+.dark-theme {
+    /* Dark scale values (1-12). */
+    --red-1: #1a0607;
+    --red-2: #220a0b;
+    --red-3: #3b1012;
+    --red-4: #4e1316;
+    --red-5: #5e181b;
+    --red-6: #711e22;
+    --red-7: #8c262a;
+    --red-8: #b33b3f;
+    --red-9: #e5484d;
+    --red-10: #ec5d5e;
+    --red-11: #ff9592;
+    --red-12: #ffd1d1;
+}

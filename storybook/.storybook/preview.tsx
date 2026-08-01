@@ -2,6 +2,7 @@ import "./preview.css";
 import type { Decorator, Preview } from "@storybook/react-vite";
 import { useEffect } from "react";
 import { themes } from "storybook/theming";
+import Layout from "@/components/layout";
 import { registerAPCACheck } from "./a11y";
 
 const apca = registerAPCACheck("silver");
@@ -22,6 +23,14 @@ const withTheme: Decorator = (Story, context) => {
     }, [colorMode]);
 
     return <Story />;
+};
+
+const withLayout: Decorator = (Story) => {
+    return (
+        <Layout>
+            <Story />
+        </Layout>
+    );
 };
 
 const preview: Preview = {
@@ -84,7 +93,7 @@ const preview: Preview = {
             options: {},
         },
     },
-    decorators: [withTheme],
+    decorators: [withTheme, withLayout],
 };
 
 export default preview;
